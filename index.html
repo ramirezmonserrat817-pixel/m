@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceso</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#1a1a1a;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{background:#f5f1ea;width:100%;max-width:440px;padding:32px;border-radius:8px;text-align:center;border:1px solid #d6d0c4}
+  h1{font-size:21px;color:#1a1a1a;letter-spacing:1px;text-transform:uppercase}
+  p{color:#6b6560;margin:12px 0;font-size:14px}
+  input{width:100%;padding:12px;border:1px solid #c9c2b4;border-radius:6px;outline:none;margin:16px 0;text-align:center;font-size:15px;background:white}
+  input:focus{border-color:#1a1a1a}
+  .btn{background:#1a1a1a;color:white;border:none;padding:12px 25px;border-radius:6px;font-size:14px;cursor:pointer;width:100%;letter-spacing:1px;text-transform:uppercase}
+  .btn:hover{background:#333}
+  .error{color:#8b1a1a;font-size:13px;margin-top:10px;display:none}
+  /* MARIPOSA SOBRIA - TRIPLE CLICK */
+  .mariposa{font-size:22px;cursor:pointer;margin-top:28px;display:inline-block;opacity:.35;user-select:none}
+  .mariposa:active{opacity:.6}
+  #principal{display:none;width:100%;max-width:650px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:15px 0}
+  .tab-btn{background:#fff;border:1px solid #d6d0c4;padding:9px 14px;border-radius:6px;cursor:pointer;font-size:13px;color:#1a1a1a}
+  .tab-btn.activo{background:#1a1a1a;color:white;border-color:#1a1a1a}
+  .contenido{background:#f5f1ea;padding:24px;border-radius:8px;border:1px solid #d6d0c4;min-height:280px;text-align:left}
+  .contenido h2{color:#1a1a1a;margin-bottom:10px;font-size:18px}
+  .contenido p{color:#333;line-height:1.6}
+  .oculto{display:none}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="login">
+  <h1>Acceso privado</h1>
+  <p>Ingresa la contraseña para continuar</p>
+  <input type="password" id="pass" placeholder="Contraseña">
+  <button class="btn" onclick="revisar()">Entrar</button>
+  <p class="error" id="error">Contraseña incorrecta, mariposa intenta 3 veces, 3 clicks</p>
+  <div><div class="mariposa" id="mariposaBtn">🦋</div></div>
+</div>
+
+<!-- PRINCIPAL -->
+<div id="principal">
+  <div class="card" style="max-width:650px">
+    <h1>Bienvenida</h1>
+    <p>Selecciona una sección</p>
+    <div class="tabs">
+      <button class="tab-btn activo" onclick="cambiar(event,'favor')">Pedir un favor</button>
+      <button class="tab-btn" onclick="cambiar(event,'disculpa')">Disculpa</button>
+      <button class="tab-btn" onclick="cambiar(event,'tab3')">Pestaña 3</button>
+      <button class="tab-btn" onclick="cambiar(event,'tab4')">Pestaña 4</button>
+      <button class="tab-btn" onclick="cambiar(event,'tab5')">Pestaña 5</button>
+    </div>
+    <div class="contenido">
+      <div id="favor"><h2>Pedir un favor</h2><p>no merezco pedir nada lo se, pero... odiame... lo pido e imploro, es mas facil, bloqueame, odiame mariana... tienes demasiada presion en tus hombros, odiame ... 
+        <br> come a tus horas
+        <br> si te molestan tus compañeros, o pensamientos dile a pablo
+        <br> si te sientes mal, o triste, o con ansiedad, o con miedo, o con dolor, o con cualquier cosa que te haga sentir mal, dile a pablo
+        <br> si te sientes sola, dile a pablo
+        <br> si te sientes incomprendida, dile a pablo
+        <br> cuidate, por favor, cuidate
+        <br> si me queres contactar que lo dudo... mmm, whuatsapp, telegram, correo, lo que sea, si te pones creativa. pues classromn o mis codigos de hibhub 
+      </p></div>
+      <div id="disculpa" class="oculto"><h2>Disculpa</h2><p>ya se, ya se que no volvera la amistad, estaba conciente siempre...por eso no queria decir nada... en fin solo una disculpa... no se</p></div>
+      <div id="tab3" class="oculto"><h2>eventos</h2><p>sospecho muy seriamente que no me queres ver asi que tranquila, entendible yo me encargo con mi mascara</p></div>
+      <div id="tab4" class="oculto"><h2>cumpleaños</h2><p>pues ni idea no se... soy programadora no genio social</p></div>
+      <div id="tab5" class="oculto"><h2>año nuevo</h2><p>feliz año nuevo, que seas feliz niña, cualquier cosa... poddes escribir... creo, me encantaria devolverte tus dibujos la verdad... en fin, cuidate pequeña</p></div>
+      <div id="tab6" class="oculto"><h2>....</h2><p>mmm buena suerte... eres increible, y todo fue culpa mia peque, eres la mejor y perdon en serio por todo no queria que esto terminara asi... perdon... y... no se..</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const CONTRASENA = "mariposa"; // <-- CAMBIA AQUÍ TU CONTRASEÑA
+
+  function entrar(){
+    document.getElementById('login').style.display='none';
+    document.getElementById('principal').style.display='block';
+  }
+  function revisar(){
+    let v = document.getElementById('pass').value;
+    if(v === CONTRASENA){ entrar(); }
+    else { document.getElementById('error').style.display='block'; }
+  }
+  function cambiar(e, id){
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('activo'));
+    e.target.classList.add('activo');
+    document.querySelectorAll('.contenido > div').forEach(d=>d.classList.add('oculto'));
+    document.getElementById(id).classList.remove('oculto');
+  }
+  document.getElementById('pass').addEventListener('keydown', function(e){
+    if(e.key==='Enter') revisar();
+  });
+
+  // TRIPLE CLICK EN LA MARIPOSA
+  let clicks = 0;
+  let timer = null;
+  document.getElementById('mariposaBtn').addEventListener('click', function(){
+    clicks++;
+    if(timer) clearTimeout(timer);
+    timer = setTimeout(()=>{ clicks = 0; }, 600); // tienes 600ms para dar los 3 clicks
+    if(clicks === 3){
+      clicks = 0;
+      entrar();
+    }
+  });
+</script>
+</body>
+</html>
